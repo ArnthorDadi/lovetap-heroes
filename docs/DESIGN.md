@@ -75,12 +75,48 @@ Mobile-first design for LoveTap Heroes.
 └─────────────────────────┘
 ```
 
-### Action Grid
+### Action Carousel
 
-- 2 columns on mobile
-- Each action: icon + name + damage
-- Tap to log action
-- Visual feedback on tap
+- Horizontal swipeable carousel
+- Each "slice" contains actions of the same type
+- Swipe left/right to navigate between categories
+- Current slice indicator dots at bottom
+
+#### Carousel Slices
+
+| Slice | Actions |
+|-------|---------|
+| **Hydration** | Water (glass) |
+| **Chores** | Dishes, Laundry, Vacuuming, Cooking, Baking, Other chore |
+| **Health** | 30 min exercise, 10k steps, Shower |
+| **Self-Care** | Self-care, Meditate, 8+ hours sleep, Go to bed on time |
+| **Productivity** | Study/Work session, Journaling, Reading |
+| **Entertainment** | Video game session, Watch show together, Play board game |
+| **Good Habits** | No bad food today, Healthy meal, No social media (2h) |
+| **Bonus** | Call friend/family, Creative activity, Practice instrument |
+
+#### Carousel Behavior
+
+- Swipe gesture to navigate
+- Tap dots to jump to slice
+- Auto-snaps to nearest slice
+- Shows 2-3 actions visible per slice on mobile
+
+```
+┌─────────────────────────┐
+│  [Hydration ▼]          │  ← Category header
+├─────────────────────────┤
+│  ┌─────────────────┐    │
+│  │ 💧 +5          │    │
+│  │ Water          │    │
+│  └─────────────────┘    │
+│  (swipe for more)      │
+├─────────────────────────┤
+│  ● ○ ○ ○ ○ ○ ○ ○       │  ← Dots
+└─────────────────────────┘
+```
+
+### Action Button
 
 ### Boss Card
 
@@ -123,6 +159,8 @@ Mobile-first design for LoveTap Heroes.
 
 ## Animations
 
+- **Carousel swipe**: Smooth slide with spring physics
+- **Carousel snap**: Auto-center on slice release
 - **Action logged**: Button press scale (0.95), damage number floats up
 - **Boss hit**: Brief shake, HP bar animates down
 - **Boss defeated**: Particles, new boss fades in
@@ -146,8 +184,8 @@ Mobile-first design for LoveTap Heroes.
 ### Required Components
 
 1. **BossCard** - Boss display with HP bar
-2. **ActionButton** - Individual action trigger
-3. **ActionGrid** - Grid of available actions
+2. **ActionCarousel** - Swipeable carousel of actions by category
+3. **ActionButton** - Individual action trigger
 4. **StreakDisplay** - Current streak and multiplier
 5. **DamagePopup** - Floating damage number
 6. **LevelBadge** - User level display
